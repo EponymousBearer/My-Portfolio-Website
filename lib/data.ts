@@ -233,6 +233,10 @@ export const experienceData: Experience[] = [
 //   stack      — technology tags                               (required)
 //   link       — public URL, if any                            (optional)
 //   linkLabel  — label for the link, e.g. 'View live'          (optional)
+//   codeUrl    — public source repository, shown as 'View code' (optional)
+//   summary    — one line under the title                      (optional)
+//   note       — small print under the results                 (optional)
+//   credit     — who it was built with, and where              (optional)
 //   image      — path under /public, e.g. '/work/foo.png'      (optional)
 //   slug       — if set, also builds a /work/<slug> page and
 //                lists it in the sitemap                        (optional)
@@ -260,6 +264,10 @@ export interface CaseStudy {
   stack: string[]
   link?: string
   linkLabel?: string
+  codeUrl?: string
+  summary?: string
+  note?: string
+  credit?: string
   image?: string
   slug?: string
   private?: boolean
@@ -283,6 +291,28 @@ export const caseStudies: CaseStudy[] = [
     link: 'https://console-adnan-projects.vercel.app',
     linkLabel: 'Try the live demo',
     slug: 'speed-to-lead'
+  },
+  {
+    title: 'Haqdaar',
+    type: 'Hackathon build · open source',
+    summary: 'A tamper-evident aid ledger for charities, built in 8 hours with one teammate.',
+    problem:
+      'Charities in Karachi record aid on paper. No branch or NGO can see who was already helped, so one family is served twice while the next gets nothing.',
+    whatIBuilt:
+      'An offline-first PWA where a volunteer photographs a paper form, Gemini reads it and a person confirms it. Possible duplicates are flagged with reasons across branches and NGOs, matching on a keyed token so the raw CNIC is never stored. Every request, decision and delivery goes into a hash-chained ledger that a second NGO’s witness service co-signs. When we rewrote the record ourselves, the witness refused to sign.',
+    results: [
+      '41 of 41 end-to-end checks pass, including the rewrite attack',
+      'All 156 CNIC digits read correctly on 12 synthetic forms',
+      'Names read correctly on only 6 of 12, so a person confirms every form'
+    ],
+    note: 'Measured during the hackathon on synthetic forms.',
+    credit: 'Built with Khalid at CodeStorm, Hack Day Karachi (MLH).',
+    stack: ['Next.js', 'TypeScript', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'Redis Streams', 'Gemini API', 'Docker'],
+    codeUrl: 'https://github.com/EponymousBearer/haqdaar',
+    link: 'https://drive.google.com/file/d/1ufyBQSBTCvjp48eHPJzWpT2g1AWiXbKy/view',
+    linkLabel: 'Watch demo',
+    // Uncomment once public/haqdaar.png is added:
+    // image: '/haqdaar.png'
   },
   {
     title: 'Text Tools AI',

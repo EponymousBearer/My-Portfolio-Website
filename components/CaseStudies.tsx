@@ -19,6 +19,9 @@ function Story({ study, index }: { study: CaseStudy; index: number }) {
         <h3 className="mt-4 font-display text-4xl font-extrabold leading-[0.92] tracking-mega md:text-5xl">
           {study.title}
         </h3>
+        {study.summary && (
+          <p className="mt-3 text-[1.05rem] leading-relaxed text-ink">{study.summary}</p>
+        )}
         {study.researchPrototype && (
           <p className="eyebrow mt-3 text-ink-soft">Research prototype — not a clinical product</p>
         )}
@@ -47,6 +50,18 @@ function Story({ study, index }: { study: CaseStudy; index: number }) {
               <span className="link-anim">Read case study</span>
               <ArrowRight size={16} className="text-accent transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
+          )}
+          {study.codeUrl && (
+            <a
+              href={study.codeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View code for ${study.title}`}
+              className="group inline-flex items-center gap-1.5 font-display text-base font-bold"
+            >
+              <span className="link-anim">View code</span>
+              <ArrowUpRight size={16} className="text-accent transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
           )}
           {study.link ? (
             <a
@@ -90,7 +105,9 @@ function Story({ study, index }: { study: CaseStudy; index: number }) {
               </li>
             ))}
           </ul>
+          {study.note && <p className="mt-3 text-sm leading-relaxed text-ink-soft">{study.note}</p>}
         </div>
+        {study.credit && <p className="text-sm leading-relaxed text-ink-soft">{study.credit}</p>}
       </div>
     </Reveal>
   )
